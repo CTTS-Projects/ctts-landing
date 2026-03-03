@@ -1,90 +1,118 @@
+"use client"
+
 import React from "react";
+import { motion } from "framer-motion";
+import { Building2, Cpu, Globe2, Sparkles } from "lucide-react";
+
+const highlights = [
+  {
+    icon: <Building2 className="text-blue-400" size={32} />,
+    text: "Empowering 500+",
+    subtext: "Nigerian Businesses",
+    delay: 0.1
+  },
+  {
+    icon: <Cpu className="text-indigo-400" size={32} />,
+    text: "AI & Cyber",
+    subtext: "Innovative Solutions",
+    delay: 0.2
+  },
+  {
+    icon: <Globe2 className="text-cyan-400" size={32} />,
+    text: "Expanding Impact",
+    subtext: "Across Africa & Beyond",
+    delay: 0.3
+  }
+];
 
 const Stats = () => {
   return (
-    <section className="bg-white p-4 sm:p-8 md:p-16 lg:p-32">
-      <div className="text-center mb-8">
-        <h2 className="text-2xl sm:text-3xl md:text-4xl leading-tight md:leading-[48px] tracking-[0.5px] font-medium text-blue-600">
-          Empowering Nigerian Businesses, Inspiring Global Innovation
-        </h2>
-        <p className="text-gray-600 text-xl sm:text-2xl md:text-[30px] leading-tight md:leading-[40px] tracking-[0.5px] font-semibold mt-4">
-          CTTS equips Nigerian entrepreneurs, traders, and tech enthusiasts with
-          digital tools that redefine what’s possible — building a smarter, more
-          secure future for all.
-        </p>
-      </div>
+    <section className="py-24 px-6 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-20 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="w-12 h-12 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-4"
+          >
+            <Sparkles className="text-primary" size={20} />
+          </motion.div>
 
-      <div className="text-gray-700 text-base sm:text-lg md:text-xl lg:text-[24px] text-center mb-8 md:mb-12">
-        <p className="leading-relaxed md:leading-[32px] tracking-[0.5px] font-normal">
-          At CTTS, our mission is to bridge the tech gap in Nigeria by
-          delivering innovative, accessible, and secure digital solutions. We
-          recognize the challenges faced by small enterprises, startups, and
-          independent traders from limited digital resources to cybersecurity
-          threats and we’re tackling them through creative technology that
-          drives growth and inclusion.
-        </p>
-        <p className="leading-[32px] tracking-[0.5px] font-normal mt-4">
-          From small enterprises to individual traders, we make cutting-edge
-          technology accessible and usable, ensuring that everyone regardless of
-          background or scale can thrive in the digital economy.
-        </p>
-        <p className="leading-[32px] tracking-[0.5px] font-normal mt-4">
-          Our vision goes beyond borders, as we aim to advance Africa’s digital
-          strength on a global scale. By nurturing local talent, building
-          sustainable systems, and promoting secure digital trade, CTTS is
-          positioning Nigeria and Africa at large as a driving force in the
-          global tech ecosystem.
-        </p>
-      </div>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-3xl md:text-6xl font-black text-white leading-tight"
+          >
+            Empowering Nigerian Businesses, <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 italic">Inspiring Global Innovation</span>
+          </motion.h2>
 
-      <div className="text-center mb-8">
-        <h3 className="text-lg font-bold text-blue-600">
-          Key Highlights / Stats
-        </h3>
-      </div>
-
-      <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-        {/* Highlight 1 */}
-        <div className="flex flex-col items-center">
-          <div className="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center mb-4">
-            <img
-              src="/building-icon.svg"
-              alt="Empowering Businesses"
-              className="h-6 w-6 text-white"
-            />
-          </div>
-          <p className="text-gray-700 text-center">
-            Empowering 500+ Nigerian Businesses
-          </p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-slate-400 text-lg md:text-xl max-w-4xl mx-auto leading-relaxed"
+          >
+            CTTS equips entrepreneurs, traders, and tech enthusiasts with
+            digital tools that redefine what’s possible — building a smarter, more
+            secure future for all.
+          </motion.p>
         </div>
 
-        {/* Highlight 2 */}
-        <div className="flex flex-col items-center">
-          <div className="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center mb-4">
-            <img
-              src="/ai-icon.svg"
-              alt="AI and Cyber Solutions"
-              className="h-6 w-6 text-white"
-            />
-          </div>
-          <p className="text-gray-700 text-center">
-            Innovative AI and Cyber Solutions for All
-          </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-20">
+          {highlights.map((item, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: item.delay }}
+              className="flex flex-col items-center text-center space-y-4"
+            >
+              <div className="w-20 h-20 rounded-3xl glass flex items-center justify-center border-white/5 shadow-2xl">
+                {item.icon}
+              </div>
+              <div>
+                <div className="text-2xl font-black text-white">{item.text}</div>
+                <div className="text-slate-500 font-medium">{item.subtext}</div>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
-        {/* Highlight 3 */}
-        <div className="flex flex-col items-center">
-          <div className="h-12 w-12 bg-gray-200 rounded-full flex items-center justify-center mb-4">
-            <img
-              src="/globe2.svg"
-              alt="Expanding Impact"
-              className="h-6 w-6 text-white"
-            />
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          className="glass p-10 md:p-16 rounded-[40px] border-white/5 relative overflow-hidden"
+        >
+          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
+          <div className="relative space-y-8 text-center md:text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div className="space-y-6">
+                <h3 className="text-2xl md:text-4xl font-black text-white">Our vision goes beyond borders</h3>
+                <p className="text-slate-400 text-lg leading-relaxed">
+                  We aim to advance Africa’s digital strength on a global scale. By nurturing local talent,
+                  building sustainable systems, and promoting secure digital trade, CTTS is positioning
+                  Nigeria as a driving force in the global tech ecosystem.
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="glass p-6 rounded-3xl border-white/5 text-center">
+                  <div className="text-3xl font-black text-primary mb-1">2026</div>
+                  <div className="text-slate-500 text-xs font-bold uppercase tracking-widest">Vision Year</div>
+                </div>
+                <div className="glass p-6 rounded-3xl border-white/5 text-center">
+                  <div className="text-3xl font-black text-indigo-400 mb-1">Global</div>
+                  <div className="text-slate-500 text-xs font-bold uppercase tracking-widest">Reach</div>
+                </div>
+              </div>
+            </div>
           </div>
-          <p className="text-gray-700 text-center">
-            Expanding Impact Across Africa and Beyond
-          </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

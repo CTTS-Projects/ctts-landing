@@ -7,17 +7,22 @@ import Goals from './components/Goals'
 import Stats from './components/Stats'
 import Footer from './components/Footer'
 
+import NoiseBackground from './components/NoiseBackground'
+
 const page = () => {
   return (
-    <div className='bg-white w-screen overflow-x-hidden'>
-      <Hero />
-      <About />
-      <Services />
-      <Business />
-      <Goals />
-      <Stats />
-      <Footer />
-    </div>
+    <main className='relative min-h-screen selection:bg-primary/30'>
+      <NoiseBackground />
+      <div className='relative z-10 w-screen overflow-x-hidden'>
+        <Hero />
+        <About />
+        <Services />
+        <Business />
+        <Goals />
+        <Stats />
+        <Footer />
+      </div>
+    </main>
   )
 }
 
