@@ -10,7 +10,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "CTTS",
   description:
-    "Bridging gaps in tech and trading with innovative AI technologies, cybersecurity solutions, and digital currency insights to empower Nigerian businesses with secure, accessible digital tools.",
+    "Bridging gaps in tech and trading with innovative AI technologies, cybersecurity solutions, and digital currency insights to empower Global businesse and industries with secure, accessible digital tools.",
 };
 
 export default function RootLayout({

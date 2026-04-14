@@ -160,7 +160,7 @@ const Hero = () => {
           transition={{ delay: 0.4 }}
           className="text-slate-400 text-lg md:text-2xl max-w-3xl mb-14 leading-relaxed font-medium"
         >
-          Empowering Nigerian businesses through creative AI solutions, robust cybersecurity, and strategic digital currency insights.
+          Empowering Global businesses and industries through creative AI solutions, robust cybersecurity, and strategic digital currency insights.
         </motion.p>
 
         <motion.div

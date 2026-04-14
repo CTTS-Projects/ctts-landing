@@ -8,7 +8,7 @@ const highlights = [
   {
     icon: <Building2 className="text-blue-400" size={32} />,
     text: "Empowering 500+",
-    subtext: "Nigerian Businesses",
+    subtext: "Global Businesses",
     delay: 0.1
   },
   {
@@ -45,7 +45,7 @@ const Stats = () => {
             viewport={{ once: true }}
             className="text-3xl md:text-6xl font-black text-white leading-tight"
           >
-            Empowering Nigerian Businesses, <br />
+            Empowering Global Businesses, <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 italic">Inspiring Global Innovation</span>
           </motion.h2>
 
@@ -95,9 +95,9 @@ const Stats = () => {
               <div className="space-y-6">
                 <h3 className="text-2xl md:text-4xl font-black text-white">Our vision goes beyond borders</h3>
                 <p className="text-slate-400 text-lg leading-relaxed">
-                  We aim to advance Africa’s digital strength on a global scale. By nurturing local talent,
+                  We aim to advance the world’s digital strength on a global scale. By nurturing local talent,
                   building sustainable systems, and promoting secure digital trade, CTTS is positioning
-                  Nigeria as a driving force in the global tech ecosystem.
+                  the global world as a driving force in the global tech ecosystem.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-4">

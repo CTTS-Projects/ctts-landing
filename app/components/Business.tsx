@@ -75,7 +75,7 @@ const Business = () => {
               className="text-slate-400 text-lg md:text-xl leading-relaxed"
             >
               CTTS is a tech and trading firm specializing in AI automation, cybersecurity,
-              and digital currency trading insights. We address Nigeria&apos;s high demand for
+              and digital currency trading insights. We address Global high demand for
               innovative tech amid rapid digital adoption.
             </motion.p>
 

@@ -20,7 +20,7 @@ const Footer = () => {
               <span className="text-2xl font-black text-white tracking-tighter">CTTS</span>
             </div>
             <p className="text-slate-500 text-sm leading-relaxed">
-              Bridging the gap in Tech & Trading with AI, Cybersecurity, and Digital Insights. Empowering Nigerian excellence on a global scale.
+              Bridging the gap in Tech & Trading with AI, Cybersecurity, and Digital Insights. Empowering Global excellence on a global scale.
             </p>
             <div className="flex gap-4">
               {[Twitter, Github, Linkedin, Facebook].map((Icon, i) => (
@@ -56,11 +56,11 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex gap-3 text-slate-500 text-sm">
                 <MapPin size={18} className="text-primary shrink-0" />
-                Lagos, Nigeria
+                Birmingham, UK
               </li>
               <li className="flex gap-3 text-slate-500 text-sm">
                 <Phone size={18} className="text-primary shrink-0" />
-                +234 (0) 123 456 789
+                +44 (0) 123 456 789
               </li>
               <li className="flex gap-3 text-slate-500 text-sm">
                 <Mail size={18} className="text-primary shrink-0" />
