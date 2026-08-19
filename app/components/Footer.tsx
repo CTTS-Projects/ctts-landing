@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Facebook, Twitter, Linkedin, Github, Mail, MapPin } from "lucide-react";
+import { Facebook, Twitter, Instagram, Linkedin, Github, Mail, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import Modal from "./Modal";
 
@@ -16,10 +16,11 @@ const quickLinks = [
 ];
 
 const socials = [
-  { Icon: Twitter, label: "Twitter" },
-  { Icon: Github, label: "GitHub" },
-  { Icon: Linkedin, label: "LinkedIn" },
-  { Icon: Facebook, label: "Facebook" },
+  { Icon: Twitter, label: "X", href: "https://x.com/cttshq" },
+  { Icon: Instagram, label: "Instagram", href: "https://www.instagram.com/cttshq/" },
+  { Icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/cttshq" },
+  { Icon: Github, label: "GitHub", href: "https://github.com/cttshq" },
+  { Icon: Facebook, label: "Facebook", href: "https://facebook.com/cttshq" },
 ];
 
 const Footer = () => {
@@ -52,10 +53,12 @@ const Footer = () => {
               Bridging the gap in Tech & Trading with AI, Cybersecurity, and Digital Insights. Empowering Global excellence on a global scale.
             </p>
             <div className="flex gap-4">
-              {socials.map(({ Icon, label }) => (
+              {socials.map(({ Icon, label, href }) => (
                 <motion.a
                   key={label}
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   whileHover={{ y: -3, color: '#38bdf8' }}
                   className="w-10 h-10 rounded-full glass border-white/5 flex items-center justify-center text-slate-400 transition-colors"
