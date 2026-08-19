@@ -1,10 +1,13 @@
 "use client"
 
-import React from 'react'
+import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Target, ShieldCheck, Zap, ArrowRight } from 'lucide-react'
+import Modal from './Modal'
 
 const About = () => {
+  const [visionOpen, setVisionOpen] = useState(false)
+
   return (
     <section id="about" className="py-24 px-6 relative overflow-hidden">
       <div className="max-w-7xl mx-auto">
@@ -75,6 +78,7 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.4 }}
+              onClick={() => setVisionOpen(true)}
               className="group flex items-center gap-2 text-white font-bold py-4 px-8 rounded-2xl glass hover:bg-white/10 transition-all"
             >
               Learn More About Our Vision
@@ -111,6 +115,46 @@ const About = () => {
           </motion.div>
         </div>
       </div>
+
+      <Modal
+        open={visionOpen}
+        onClose={() => setVisionOpen(false)}
+        eyebrow="Our Vision"
+        title="Digital Excellence, Without Borders"
+        icon={<Target className="text-primary" size={24} />}
+      >
+        <p>
+          CTTS exists to bridge the gaps in the tech and trading space — building
+          innovative AI technologies, robust cybersecurity solutions, and
+          actionable digital currency insights through creative approaches.
+        </p>
+        <p>
+          We believe world-class technology should empower everyone: from SMEs
+          and fintechs to individual traders. By nurturing local talent, building
+          sustainable systems, and promoting secure digital trade, we&apos;re
+          positioning businesses everywhere to thrive in the global tech
+          ecosystem.
+        </p>
+        <ul className="space-y-3">
+          {[
+            "Creative AI solutions that turn complexity into clarity.",
+            "Enterprise-grade security protecting every digital asset.",
+            "Strategic insights that make digital trading approachable.",
+          ].map((point) => (
+            <li key={point} className="flex gap-3">
+              <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+              <span className="text-slate-300">{point}</span>
+            </li>
+          ))}
+        </ul>
+        <a
+          href="mailto:official@ctts.io?subject=Learning%20more%20about%20CTTS"
+          className="inline-flex items-center gap-2 mt-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl font-bold text-sm hover:opacity-90 transition-opacity"
+        >
+          Get in touch
+          <ArrowRight size={16} />
+        </a>
+      </Modal>
     </section>
   )
 }

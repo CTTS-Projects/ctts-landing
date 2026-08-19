@@ -21,6 +21,12 @@ const Hero = () => {
     { name: 'Contact', href: '#contact' },
   ]
 
+  const startEmail = 'mailto:official@ctts.io?subject=Getting%20Started%20with%20CTTS'
+
+  const scrollTo = (id: string) => {
+    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <div className="relative min-h-screen flex flex-col overflow-hidden">
       {/* Decorative Orbs with Floating Motion */}
@@ -82,9 +88,12 @@ const Hero = () => {
           animate={{ opacity: 1, x: 0 }}
           className="hidden md:block"
         >
-          <button className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full font-bold text-sm hover:scale-105 transition-transform active:scale-95 shadow-lg shadow-primary/20">
+          <a
+            href={startEmail}
+            className="inline-block bg-primary text-primary-foreground px-6 py-2.5 rounded-full font-bold text-sm hover:scale-105 transition-transform active:scale-95 shadow-lg shadow-primary/20"
+          >
             Get Started
-          </button>
+          </a>
         </motion.div>
 
         {/* Mobile Menu Toggle */}
@@ -115,9 +124,13 @@ const Hero = () => {
                 {link.name}
               </a>
             ))}
-            <button className="bg-primary text-primary-foreground w-full py-4 rounded-xl font-bold mt-2">
+            <a
+              href={startEmail}
+              onClick={() => setIsMenuOpen(false)}
+              className="bg-primary text-primary-foreground w-full py-4 rounded-xl font-bold mt-2 text-center"
+            >
               Get Started
-            </button>
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
@@ -169,14 +182,16 @@ const Hero = () => {
           transition={{ delay: 0.5 }}
           className="flex flex-col sm:flex-row gap-5 w-full sm:w-auto"
         >
-          <motion.button
+          <motion.a
+            href={startEmail}
             whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
             className="bg-primary text-primary-foreground h-20 px-12 rounded-2xl font-black text-xl flex items-center justify-center gap-3 shadow-2xl shadow-primary/30"
           >
             Get Started <ArrowRight size={24} />
-          </motion.button>
+          </motion.a>
           <motion.button
+            onClick={() => scrollTo('#services')}
             whileHover={{ backgroundColor: "rgba(255,255,255,0.08)", y: -2 }}
             whileTap={{ scale: 0.98 }}
             className="glass h-20 px-12 rounded-2xl font-bold text-xl flex items-center justify-center gap-3 transition-colors"
