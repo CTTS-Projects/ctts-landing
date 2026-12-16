@@ -1,89 +1,153 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/*
+  CTTS palette, "Ice & navy": deep navy and ice white as the quiet base, one
+  restrained accent per discipline (sky for AI, steel for security, rose for
+  trading). The accents only ever mark which discipline you're looking at.
+*/
+@theme {
+  --color-ink: #0c1b33;
+  --color-ink-2: #13264a;
+  --color-ink-3: #1d3560;
+  --color-paper: #f2f6fb;
+  --color-paper-2: #e3ebf5;
+  --color-stone: #56677f;
+  --color-mist: #9aaac0;
+  --color-ai: #5ab4f0;
+  --color-ai-soft: #dcefff;
+  --color-sec: #8fa3bf;
+  --color-sec-soft: #e5ebf3;
+  --color-trade: #e5677a;
+  --color-trade-soft: #fbe2e6;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-}
+  --font-display: var(--nf-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--nf-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--nf-mono), ui-monospace, monospace;
 
-:root {
-  --radius: 0.75rem;
-  --background: #020617;
-  --foreground: #f8fafc;
-  --card: #0f172a;
-  --card-foreground: #f8fafc;
-  --popover: #0f172a;
-  --popover-foreground: #f8fafc;
-  --primary: #38bdf8;
-  --primary-foreground: #020617;
-  --secondary: #1e293b;
-  --secondary-foreground: #f8fafc;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #334155;
-  --accent-foreground: #f8fafc;
-  --destructive: #ef4444;
-  --destructive-foreground: #f8fafc;
-  --border: #1e293b;
-  --input: #1e293b;
-  --ring: #38bdf8;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
+  html {
+    position: relative; /* scroll-linked animations measure from here */
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/30;
-    font-feature-settings: "ss01", "ss02", "cv01", "cv02", "cv03";
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-ai);
+    color: white;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ai);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 
 @layer utilities {
-  .noise {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    opacity: 0.05;
+  .band {
+    padding-inline: max(5vw, 20px);
   }
-  
-  .text-glow {
-    text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+  .wrap {
+    max-width: 1240px;
+    margin-inline: auto;
   }
-  
-  .glass {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  /* A fine engineering grid, drawn in the band's type colour. */
+  .grid-lines {
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--color-paper) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-paper) 5%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
+
+/*
+  Themes. Each band is authored in one tone with data-nav: dark bands use
+  bg-ink and text-paper, light bands bg-paper and text-ink. A theme draws every
+  band in its own tone by swapping the tokens inside the bands that differ, so
+  components never need to know which theme is on.
+*/
+html[data-theme="dark"] body {
+  background: var(--color-ink);
+}
+html[data-theme="dark"] [data-nav="light"] {
+  --color-paper: #0f2140;
+  --color-paper-2: #13264a;
+  --color-ink: #f2f6fb;
+  --color-ink-2: #e3ebf5;
+  --color-ink-3: #c9d5e6;
+  --color-stone: #9aaac0;
+  --color-mist: #6d7f99;
+}
+html[data-theme="light"] {
+  /* Deeper accents hold their contrast on the pale ground. */
+  --color-ai: #2f8fdb;
+  --color-sec: #6c829f;
+  --color-trade: #d9536a;
+}
+html[data-theme="light"] [data-nav="dark"] {
+  --color-ink: #f2f6fb;
+  --color-ink-2: #e8eef7;
+  --color-ink-3: #d6e0ee;
+  --color-paper: #0c1b33;
+  --color-paper-2: #13264a;
+  --color-mist: #56677f;
+  --color-stone: #8a9ab0;
+}
+
+/* A still film-grain layer. Static on purpose: animated grain stalls phones. */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  mix-blend-mode: overlay;
+  opacity: 0.09;
+}
+html[data-theme="light"] .grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.06;
+}
+
+/* Switching theme wipes the new one in from the toggle (see theme.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
