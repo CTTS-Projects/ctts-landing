@@ -8,14 +8,14 @@ const body = Albert_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], va
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--nf-mono" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ctts.io"),
-  title: "CTTS: AI, cybersecurity and digital trading insight",
+  metadataBase: new URL("https://cttsglobe.com"),
+  title: "CTTS: AI, cybersecurity and trading systems",
   description:
-    "CTTS builds AI automation, cybersecurity and digital-currency trading insight for SMEs, fintechs and investors worldwide.",
+    "CTTS builds AI automation, cybersecurity and trading systems for crypto, stocks and forex, for SMEs, fintechs and traders worldwide.",
   openGraph: {
-    title: "CTTS: AI, cybersecurity and digital trading insight",
-    description: "AI automation, cybersecurity and trading insight for SMEs, fintechs and investors.",
-    url: "https://ctts.io",
+    title: "CTTS: AI, cybersecurity and trading systems",
+    description: "AI automation, cybersecurity and trading systems for crypto, stocks and forex.",
+    url: "https://cttsglobe.com",
     siteName: "CTTS",
     type: "website",
   },

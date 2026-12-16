@@ -21,7 +21,7 @@ export default function Footer() {
               <span className="font-display text-[22px] font-bold tracking-[-0.02em]">CTTS</span>
             </a>
             <p className="mt-5 max-w-[24em] text-[15px] text-paper/60">
-              AI, cybersecurity and digital-trading insight for businesses and investors worldwide.
+              AI, cybersecurity and trading systems for businesses and traders worldwide.
             </p>
           </div>
 
@@ -30,7 +30,7 @@ export default function Footer() {
             <ul className="mt-5 space-y-3">
               {pillars.map((p) => (
                 <li key={p.key}>
-                  <a href="#solutions" className="text-[15px] text-paper/80 transition-colors hover:text-paper">
+                  <a href="#solutions" className="link-u text-[15px] text-paper/80 hover:text-paper">
                     {p.name}
                   </a>
                 </li>
@@ -43,13 +43,13 @@ export default function Footer() {
             <ul className="mt-5 space-y-3">
               {nav.slice(1).map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="text-[15px] text-paper/80 transition-colors hover:text-paper">
+                  <a href={l.href} className="link-u text-[15px] text-paper/80 hover:text-paper">
                     {l.label}
                   </a>
                 </li>
               ))}
               <li>
-                <a href="#contact" className="text-[15px] text-paper/80 transition-colors hover:text-paper">
+                <a href="#contact" className="link-u text-[15px] text-paper/80 hover:text-paper">
                   Contact
                 </a>
               </li>
@@ -83,7 +83,7 @@ export default function Footer() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {socials.map((s) => (
               <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-[14px] font-medium text-paper/60 transition-colors hover:text-paper">
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="link-u text-[14px] font-medium text-paper/70 hover:text-paper">
                   {s.label}
                 </a>
               </li>

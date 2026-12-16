@@ -15,6 +15,7 @@ import { Button, EASE } from "./ui";
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [hover, setHover] = useState<string | null>(null);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40 });
 
@@ -40,13 +41,24 @@ export default function Nav() {
             <span className="font-display text-[19px] font-bold tracking-[-0.02em]">CTTS</span>
           </a>
 
-          <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main" onPointerLeave={() => setHover(null)}>
             {nav.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="text-[15px] font-medium text-paper/70 transition-colors hover:text-paper"
+                onPointerEnter={() => setHover(l.href)}
+                onFocus={() => setHover(l.href)}
+                onBlur={() => setHover(null)}
+                className="relative isolate rounded-full px-4 py-2 text-[15px] font-medium text-paper/75 transition-colors duration-300 hover:text-paper"
               >
+                {/* one highlight that glides from link to link */}
+                {hover === l.href && (
+                  <motion.span
+                    layoutId="nav-hover"
+                    className="absolute inset-0 -z-10 rounded-full bg-paper/[0.09]"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
                 {l.label}
               </a>
             ))}

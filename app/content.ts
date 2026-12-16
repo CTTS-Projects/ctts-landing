@@ -8,8 +8,8 @@ export const mailto = (subject: string) => `mailto:${EMAIL}?subject=${encodeURIC
 export const nav = [
   { label: "Solutions", href: "#solutions" },
   { label: "How we work", href: "#approach" },
+  { label: "Work", href: "#work" },
   { label: "Who we serve", href: "#serve" },
-  { label: "Roadmap", href: "#roadmap" },
 ];
 
 export type PillarKey = "ai" | "sec" | "trade";
@@ -21,6 +21,8 @@ export const pillars: {
   lead: string;
   detail: string;
   points: string[];
+  /** Markets a discipline covers, shown as chips. */
+  markets?: string[];
   cta: string;
   note?: string;
 }[] = [
@@ -52,23 +54,24 @@ export const pillars: {
   },
   {
     key: "trade",
-    name: "Crypto and digital trading",
+    name: "Trading systems",
     short: "Trading",
-    lead: "Actionable analytics for smarter decisions.",
-    detail: "Data and analytics that make trading simpler and support informed financial decisions.",
+    lead: "Automated trading and market analytics across crypto, stocks and forex.",
+    detail: "Automated strategies and market analytics across crypto, stocks and forex, with risk controls built in from the start.",
     points: [
-      "Real-time market analytics distilled into clear signals",
-      "Risk-aware insight for smarter entry and exit decisions",
-      "Tools built for retail investors and institutions alike",
+      "Automated forex strategies (Expert Advisors) for MetaTrader, tested on historical data before they trade",
+      "Stock and crypto analytics: screeners, alerts and real-time signals",
+      "Risk controls built in: position sizing, drawdown limits and a kill switch",
     ],
-    cta: "Talk to us about trading insight",
-    note: "Our insights are for information and aren't financial advice.",
+    markets: ["Forex EAs", "Stocks", "Crypto"],
+    cta: "Talk to us about trading systems",
+    note: "Trading carries risk. Our tools and insights aren't financial advice.",
   },
 ];
 
 export const approach = [
   { title: "Discover", body: "We map your workflows, your risks and what you want to achieve." },
-  { title: "Design", body: "A tailored plan across AI, security and market insight, built around your goals." },
+  { title: "Design", body: "A tailored plan across AI, security and trading, built around your goals." },
   { title: "Deploy", body: "We build, integrate with the systems you already run, and train your team." },
   { title: "Protect and improve", body: "We monitor, measure and refine, so the results keep compounding." },
 ];
@@ -85,9 +88,9 @@ export const audiences = [
     points: ["Threat monitoring", "Transaction protection", "Data analytics"],
   },
   {
-    name: "Retail investors",
-    body: "Market insight in plain language, so you can act with more confidence and less noise.",
-    points: ["Real-time signals", "Risk-aware insight", "Simple tools"],
+    name: "Traders and investors",
+    body: "Automated strategies and market insight across forex, stocks and crypto, with the risk controls set by you.",
+    points: ["Forex EAs", "Stock screeners", "Risk controls"],
   },
 ];
 
@@ -100,10 +103,62 @@ export const reach = {
 export const vision =
   "Our vision goes beyond borders: to advance digital strength worldwide by nurturing talent, building sustainable systems and promoting secure digital trade.";
 
-export const roadmap = [
-  { label: "Market ready", value: 6, unit: "months", body: "To launch full operations." },
-  { label: "SME clients", value: 2500, unit: "in year one", body: "Alongside 20,000 retail users." },
-  { label: "Revenue", value: 1, unit: "billion by year two", body: "Our revenue milestone for year two." },
+/** Products our team has designed, built and launched. Screenshots are of each live site's home page. */
+export const work = [
+  {
+    name: "CheckTag",
+    url: "https://checktag.io",
+    domain: "checktag.io",
+    kind: "Consumer app · AI",
+    body: "Scan any product to see what's inside, what it means for you and how it rates, and earn rewards as you go. On iOS, Android and the web.",
+    tags: ["Mobile apps", "AI", "Rewards"],
+    shot: "/work/checktag-io.webp",
+    phone: "/work/checktag-io-m.webp",
+  },
+  {
+    name: "Merismos",
+    url: "https://merismos.io",
+    domain: "merismos.io",
+    kind: "Marketing AI · SaaS",
+    body: "Reads your website, customers and ads, then tells you the one thing to do next. Nothing changes until you say yes.",
+    tags: ["AI", "SaaS", "Ad platform integrations"],
+    shot: "/work/merismos-io.webp",
+    phone: "/work/merismos-io-m.webp",
+  },
+  {
+    name: "The Imperial Charter",
+    url: "https://theimperialcharter.com",
+    domain: "theimperialcharter.com",
+    kind: "Luxury travel",
+    body: "Private cars, aircraft and yachts arranged around each client, with arrival planning, the fleet and journey tracking in one place.",
+    tags: ["Booking platform", "Web"],
+    shot: "/work/theimperialcharter-com.webp",
+    phone: "/work/theimperialcharter-com-m.webp",
+  },
+  {
+    name: "FoodSpace",
+    url: "https://foodspace.cafe",
+    domain: "foodspace.cafe",
+    kind: "Hospitality",
+    body: "A New York-style cafe with a full kitchen at its heart: menus, meals, memberships and table reservations, all online.",
+    tags: ["Website", "Reservations"],
+    shot: "/work/foodspace-cafe.webp",
+    phone: "/work/foodspace-cafe-m.webp",
+  },
+];
+
+/** The capabilities ticker under the hero. */
+export const capabilities: { label: string; pillar: PillarKey }[] = [
+  { label: "Custom AI models", pillar: "ai" },
+  { label: "Workflow automation", pillar: "ai" },
+  { label: "Predictive analytics", pillar: "ai" },
+  { label: "Threat monitoring", pillar: "sec" },
+  { label: "Incident response", pillar: "sec" },
+  { label: "Endpoint protection", pillar: "sec" },
+  { label: "Forex Expert Advisors", pillar: "trade" },
+  { label: "Stock screeners", pillar: "trade" },
+  { label: "Crypto analytics", pillar: "trade" },
+  { label: "Risk controls", pillar: "trade" },
 ];
 
 export const socials = [

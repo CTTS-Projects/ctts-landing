@@ -5,8 +5,9 @@ import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Nav from "./components/Nav";
 import Reach from "./components/Reach";
-import Roadmap from "./components/Roadmap";
 import Solutions from "./components/Solutions";
+import Ticker from "./components/Ticker";
+import Work from "./components/Work";
 
 export default function Page() {
   return (
@@ -14,11 +15,12 @@ export default function Page() {
       <Nav />
       <main>
         <Hero />
+        <Ticker />
         <Solutions />
         <Approach />
+        <Work />
         <Audiences />
         <Reach />
-        <Roadmap />
         <Contact />
       </main>
       <Footer />

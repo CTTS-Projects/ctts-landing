@@ -89,12 +89,13 @@ function Probe({ a, r, i, p }: { a: number; r: number; i: number; p: MotionValue
   const y = Math.round(264 + r * Math.sin(rad));
   const appear = useSpan(p, 0.1 + i * 0.07, 0.18 + i * 0.07);
   const secured = useSpan(p, 0.45 + i * 0.06, 0.5 + i * 0.06);
-  const fill = useTransform(secured, [0, 1], ["#e5677a", "#8fa3bf"]);
-  const ring = useTransform(secured, [0, 1], [0, 1]);
+  const threat = useTransform(secured, [0, 1], [1, 0]);
   return (
     <motion.g style={{ opacity: appear }}>
-      <motion.circle cx={x} cy={y} r={9} style={{ fill }} />
-      <motion.circle cx={x} cy={y} r={20} fill="none" stroke="var(--color-sec)" strokeWidth={1.5} style={{ opacity: ring }} />
+      {/* a threat (coral) is contained (cobalt): the two crossfade */}
+      <motion.circle cx={x} cy={y} r={9} fill="var(--color-trade)" style={{ opacity: threat }} />
+      <motion.circle cx={x} cy={y} r={9} fill="var(--color-sec)" style={{ opacity: secured }} />
+      <motion.circle cx={x} cy={y} r={20} fill="none" stroke="var(--color-sec)" strokeWidth={1.5} style={{ opacity: secured }} />
     </motion.g>
   );
 }
@@ -108,8 +109,8 @@ export function SecArt({ p }: { p: MotionValue<number> }) {
     <svg viewBox="0 0 520 540" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#8fa3bf" stopOpacity="0" />
-          <stop offset="1" stopColor="#8fa3bf" stopOpacity="0.4" />
+          <stop offset="0" style={{ stopColor: "var(--color-sec)", stopOpacity: 0 }} />
+          <stop offset="1" style={{ stopColor: "var(--color-sec)", stopOpacity: 0.45 }} />
         </linearGradient>
       </defs>
       {RINGS.map((r) => (
@@ -122,9 +123,9 @@ export function SecArt({ p }: { p: MotionValue<number> }) {
       {PROBES.map((pr, i) => (
         <Probe key={i} {...pr} i={i} p={p} />
       ))}
-      <motion.path d={SHIELD} fill="#8fa3bf" style={{ opacity: fillO }} />
+      <motion.path d={SHIELD} fill="var(--color-sec)" style={{ opacity: fillO }} />
       <motion.path d={SHIELD} fill="none" stroke="var(--color-sec)" strokeWidth={3} strokeLinejoin="round" style={{ pathLength: shield }} />
-      <motion.g style={{ opacity: fillO }} fill="none" stroke="#0c1b33" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round">
+      <motion.g style={{ opacity: fillO }} fill="none" stroke="var(--color-ink)" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round">
         <rect x={234} y={258} width={52} height={42} rx={8} />
         <path d="M244 258 v-12 a16 16 0 0 1 32 0 v12" />
       </motion.g>
@@ -160,7 +161,30 @@ function Candle({ i, v, p }: { i: number; v: number; p: MotionValue<number> }) {
   );
 }
 
+const MARKETS = ["Forex", "Stocks", "Crypto"];
+const TAB_W = 78;
+const EA_ROWS: [string, string][] = [
+  ["Position size", "auto"],
+  ["Drawdown limit", "on"],
+  ["Kill switch", "armed"],
+];
+
+/** One row of the Expert Advisor panel, ticking on in turn. */
+function EaRow({ row, i, p }: { row: [string, string]; i: number; p: MotionValue<number> }) {
+  const o = useSpan(p, 0.5 + i * 0.06, 0.58 + i * 0.06);
+  const y = 160 + i * 24;
+  return (
+    <motion.g style={{ opacity: o }}>
+      <text x={66} y={y} fill={fg(0.6)} style={mono}>{row[0]}</text>
+      <text x={234} y={y} textAnchor="end" fill={fg(0.92)} style={mono}>{row[1]}</text>
+    </motion.g>
+  );
+}
+
 export function TradeArt({ p }: { p: MotionValue<number> }) {
+  // The market tabs step from forex to stocks to crypto as you scroll.
+  const tabX = useTransform(p, [0.12, 0.3, 0.5, 0.68], [X0, X0 + TAB_W, X0 + TAB_W, X0 + TAB_W * 2], { clamp: true });
+  const ea = useSpan(p, 0.42, 0.52);
   const draw = useSpan(p, 0.1, 0.8);
   const area = useSpan(p, 0.55, 0.9);
   const sigA = useSpan(p, 0.35, 0.45);
@@ -169,12 +193,32 @@ export function TradeArt({ p }: { p: MotionValue<number> }) {
     <svg viewBox="0 0 520 540" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id="tradeArea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#e5677a" stopOpacity="0.3" />
-          <stop offset="1" stopColor="#e5677a" stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: "var(--color-trade)", stopOpacity: 0.32 }} />
+          <stop offset="1" style={{ stopColor: "var(--color-trade)", stopOpacity: 0 }} />
         </linearGradient>
       </defs>
       {[0, 1, 2, 3, 4].map((r) => (
         <line key={r} x1={X0} x2={X1} y1={130 + r * 80} y2={130 + r * 80} stroke={fg(0.08)} strokeWidth={1} />
+      ))}
+      {/* markets covered */}
+      <g>
+        {MARKETS.map((m, i) => (
+          <text key={m} x={X0 + i * TAB_W + TAB_W / 2} y={62} textAnchor="middle" fill={fg(0.7)} style={mono}>
+            {m}
+          </text>
+        ))}
+        <line x1={X0} x2={X0 + TAB_W * 3} y1={80} y2={80} stroke={fg(0.12)} strokeWidth={1} />
+        <motion.rect y={78} width={TAB_W} height={3} rx={1.5} fill="var(--color-trade)" style={{ x: tabX }} />
+      </g>
+      {/* the Expert Advisor running the strategy, with its risk controls */}
+      <motion.g style={{ opacity: ea }}>
+        <rect x={50} y={108} width={200} height={128} rx={12} fill="var(--color-ink-2)" stroke={fg(0.16)} />
+        <text x={66} y={134} fill={fg(0.95)} style={{ ...mono, fontWeight: 600 }}>Expert Advisor</text>
+        <circle cx={230} cy={130} r={4} fill="var(--color-trade)" />
+        <line x1={66} x2={234} y1={145} y2={145} stroke={fg(0.1)} />
+      </motion.g>
+      {EA_ROWS.map((r, i) => (
+        <EaRow key={r[0]} row={r} i={i} p={p} />
       ))}
       {PRICES.map((v, i) => (i % 2 === 0 ? <Candle key={i} i={i} v={v} p={p} /> : null))}
       <motion.path d={AREA} fill="url(#tradeArea)" style={{ opacity: area }} />
