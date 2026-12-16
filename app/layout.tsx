@@ -9,12 +9,11 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variab
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cttsglobe.com"),
-  title: "CTTS: AI, cybersecurity and trading systems",
-  description:
-    "CTTS builds AI automation, cybersecurity and trading systems for crypto, stocks and forex, for SMEs, fintechs and traders worldwide.",
+  title: "CTTS",
+  description: "Technology, artificial intelligence and financial innovation.",
   openGraph: {
-    title: "CTTS: AI, cybersecurity and trading systems",
-    description: "AI automation, cybersecurity and trading systems for crypto, stocks and forex.",
+    title: "CTTS",
+    description: "Technology, artificial intelligence and financial innovation.",
     url: "https://cttsglobe.com",
     siteName: "CTTS",
     type: "website",

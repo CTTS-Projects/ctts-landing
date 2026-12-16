@@ -2,10 +2,10 @@
 
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
-import { EMAIL, mailto, pillars } from "../content";
+import { closing, EMAIL, mailto, areas } from "../content";
 import Grain from "./Grain";
 import { Mark } from "./Mark";
-import { PILLAR_ICON } from "./pillarIcons";
+import { AREA_ICON } from "./pillarIcons";
 import { Button, Reveal, RiseWords } from "./ui";
 
 export default function Contact() {
@@ -32,7 +32,8 @@ export default function Contact() {
         <RiseWords text="Tell us what you're building." className="max-w-[11em] text-[clamp(2.6rem,6vw,5.2rem)] font-bold leading-[1.02] tracking-[-0.04em]" />
         <Reveal delay={0.1}>
           <p className="mt-6 max-w-[32em] text-lg text-paper/80">
-            Email us with a line about your business and what you need. We&apos;ll set up a consultation with the right people from our team.
+            {closing} Email us a line about your business or your idea, and we&apos;ll set up a consultation with the right people from our
+            team.
           </p>
         </Reveal>
 
@@ -51,8 +52,8 @@ export default function Contact() {
         <Reveal delay={0.26} className="mt-14">
           <p className="text-[14px] font-medium text-paper/60">Or start with one area</p>
           <ul className="mt-4 flex flex-wrap gap-2.5">
-            {pillars.map((p) => {
-              const Icon = PILLAR_ICON[p.key];
+            {areas.map((p) => {
+              const Icon = AREA_ICON[p.key];
               return (
               <li key={p.key}>
                 <a

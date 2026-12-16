@@ -44,7 +44,8 @@ export default function Approach() {
           <RiseWords text="From first conversation to running in production." className="max-w-[14em] text-[clamp(2.2rem,4.6vw,4rem)] font-bold leading-[1.04] tracking-[-0.03em]" />
           <Reveal delay={0.1}>
             <p className="max-w-[30em] text-lg text-ink/70 lg:justify-self-end">
-              Whichever discipline you start with, the path is the same: understand first, then build what fits, then keep it working.
+              Whether you start with an idea or a business that's already running, the path is the same: understand first, then build what
+              fits, then keep it working.
             </p>
           </Reveal>
         </div>

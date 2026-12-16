@@ -28,8 +28,8 @@ const ORBIT = 800;
 const r2 = (n: number) => Math.round(n * 100) / 100;
 const DOTS = [
   { a: -38, c: "var(--color-ai)" },
-  { a: 82, c: "var(--color-sec)" },
-  { a: 202, c: "var(--color-trade)" },
+  { a: 82, c: "var(--color-tech)" },
+  { a: 202, c: "var(--color-fin)" },
 ];
 
 /** The hero's mark: drawn on load, then turns and eases back as you scroll past. */

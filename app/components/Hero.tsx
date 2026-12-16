@@ -1,13 +1,13 @@
 "use client";
 
 import { motion, useReducedMotion, useSpring } from "framer-motion";
-import { Activity, Cpu, ShieldCheck } from "lucide-react";
-import { useEffect } from "react";
-import { mailto, pillars } from "../content";
+import { Activity, Cpu, Layers } from "lucide-react";
+import { useEffect, useState } from "react";
+import { hero, mailto, tagline } from "../content";
 import Grain from "./Grain";
 import HeroField from "./HeroField";
 import { HeroMark } from "./Mark";
-import { PILLAR_ICON } from "./pillarIcons";
+import { TONE_BG } from "./pillarIcons";
 import { Button, EASE, RiseWords } from "./ui";
 
 /** A small sparkline that draws itself on a loop. */
@@ -18,7 +18,7 @@ function Spark() {
       <motion.path
         d="M1 16 L9 13 L16 14 L24 8 L31 10 L39 5 L47 7 L55 3 L63 4"
         fill="none"
-        stroke="var(--color-trade)"
+        stroke="var(--color-fin)"
         strokeWidth={1.8}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -47,9 +47,9 @@ function Progress() {
 
 /** Three small status cards drifting around the mark. Illustrative, not live data. */
 const CHIPS = [
-  { icon: Cpu, colour: "text-ai", label: "Workflow automated", extra: <Progress />, pos: "left-[-8%] top-[10%]", delay: 0 },
-  { icon: ShieldCheck, colour: "text-sec", label: "Endpoint secured", extra: null, pos: "right-[-2%] top-[46%]", delay: 1.2 },
-  { icon: Activity, colour: "text-trade", label: "EA risk check", extra: <Spark />, pos: "left-[-2%] bottom-[6%]", delay: 2.4 },
+  { icon: Cpu, colour: "text-ai", label: "Agent running", extra: <Progress />, pos: "left-[-8%] top-[10%]", delay: 0 },
+  { icon: Layers, colour: "text-tech", label: "Platform deployed", extra: null, pos: "right-[-2%] top-[46%]", delay: 1.2 },
+  { icon: Activity, colour: "text-fin", label: "Risk check passed", extra: <Spark />, pos: "left-[-2%] bottom-[6%]", delay: 2.4 },
 ];
 
 function Chips() {
@@ -92,6 +92,46 @@ function Chips() {
   );
 }
 
+/**
+ * "Technology. Artificial Intelligence. Financial Innovation." Each word takes its turn in
+ * full colour with its accent underline gliding across; all three stay lit for reduced motion.
+ */
+function Tagline({ delay }: { delay: number }) {
+  const reduce = useReducedMotion();
+  const [on, setOn] = useState(-1);
+  useEffect(() => {
+    if (reduce) return;
+    let i = -1;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const start = setTimeout(() => {
+      setOn((i = 0));
+      timer = setInterval(() => setOn((i = (i + 1) % tagline.length)), 2600);
+    }, delay * 1000 + 400);
+    return () => {
+      clearTimeout(start);
+      if (timer) clearInterval(timer);
+    };
+  }, [reduce, delay]);
+  return (
+    <p className="mt-7 flex flex-wrap gap-x-[0.45em] gap-y-1 font-display text-[clamp(1.2rem,2.1vw,1.7rem)] font-semibold tracking-[-0.02em]">
+      {tagline.map((t, k) => (
+        <motion.span
+          key={t.word}
+          className="relative pb-2"
+          initial={reduce ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE, delay: delay + k * 0.12 }}
+        >
+          <span className={`transition-colors duration-700 ${reduce || on === k ? "text-paper" : "text-paper/45"}`}>{t.word}</span>
+          {on === k && !reduce ? (
+            <motion.span layoutId="tagline-underline" className={`absolute inset-x-0 bottom-0 h-[3px] rounded-full ${TONE_BG[t.tone]}`} transition={{ duration: 0.9, ease: EASE }} />
+          ) : null}
+        </motion.span>
+      ))}
+    </p>
+  );
+}
+
 export default function Hero() {
   const reduce = useReducedMotion();
   const fade = (delay: number) => (reduce ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1, ease: EASE, delay } });
@@ -109,46 +149,19 @@ export default function Hero() {
             as="h1"
             onLoad
             delay={0.15}
-            text="Bridging tech and trading with intelligence you can act on."
-            className="max-w-[13em] text-[clamp(2.6rem,6.2vw,5.4rem)] font-bold leading-[1.02] tracking-[-0.035em]"
+            text={hero.title}
+            className="max-w-[12em] text-[clamp(2.6rem,6.2vw,5.4rem)] font-bold leading-[1.02] tracking-[-0.035em]"
           />
-          <motion.p {...fade(0.7)} className="mt-7 max-w-[34em] text-[clamp(1.05rem,1.4vw,1.2rem)] leading-relaxed text-paper/80">
-            CTTS builds AI automation, cybersecurity and trading systems for crypto, stocks and forex. We work with SMEs, fintechs and
-            traders, so you can move faster without taking on more risk.
+          <Tagline delay={0.6} />
+          <motion.p {...fade(0.85)} className="mt-6 max-w-[34em] text-[clamp(1.05rem,1.4vw,1.2rem)] leading-relaxed text-paper/80">
+            {hero.body}
           </motion.p>
-          <motion.div {...fade(0.85)} className="mt-10 flex flex-wrap gap-3">
+          <motion.div {...fade(1)} className="mt-10 flex flex-wrap gap-3">
             <Button href={mailto("Consultation request")}>Book a consultation</Button>
             <Button href="#work" variant="line">
               See our work
             </Button>
           </motion.div>
-
-          <motion.ul {...fade(1.05)} className="mt-14 flex flex-wrap gap-x-7 gap-y-3 border-t border-paper/15 pt-6">
-            {pillars.map((p) => {
-              const Icon = PILLAR_ICON[p.key];
-              return (
-                <li key={p.key}>
-                  <a
-                    href={`#${p.key}`}
-                    onClick={(e) => {
-                      // Phones show the stacked layout, whose anchors end in -m.
-                      if (window.innerWidth >= 1024) return;
-                      e.preventDefault();
-                      document.getElementById(`${p.key}-m`)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-                    }}
-                    className="group inline-flex items-center gap-2.5 text-[14px] font-medium text-paper/75 transition-colors duration-500 hover:text-paper"
-                  >
-                    <Icon
-                      size={16}
-                      strokeWidth={1.7}
-                      className="text-paper/50 transition-[color,transform] duration-500 ease-out-expo group-hover:-rotate-6 group-hover:scale-110 group-hover:text-paper"
-                    />
-                    <span className="link-u">{p.name}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </motion.ul>
         </div>
 
         <div className="relative mx-auto w-full max-w-[560px] lg:max-w-none">
