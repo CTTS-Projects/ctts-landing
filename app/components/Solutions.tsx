@@ -19,22 +19,31 @@ function PillarCopy({ i }: { i: number }) {
   const Icon = ICON[p.key];
   return (
     <div>
-      <div className={`mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-paper/[0.06] ${TEXT[p.key]}`}>
+      <div className={`mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-paper/12 bg-paper/[0.05] ${TEXT[p.key]}`}>
         <Icon size={24} strokeWidth={1.6} />
       </div>
-      <h3 className="text-[clamp(2rem,3.6vw,3.2rem)] font-bold leading-[1.04]">{p.name}</h3>
-      <p className="mt-4 max-w-[30em] text-lg text-paper/70">{p.detail}</p>
+      <h3 className="text-[clamp(2rem,3.6vw,3.2rem)] font-bold leading-[1.04] tracking-[-0.03em]">{p.name}</h3>
+      <p className="mt-4 max-w-[30em] text-lg text-paper/80">{p.detail}</p>
+      {p.markets ? (
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Markets">
+          {p.markets.map((m) => (
+            <li key={m} className="rounded-full border border-paper/20 px-3 py-1 text-[13px] font-semibold text-paper/85">
+              {m}
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <ul className="mt-8 space-y-3.5">
         {p.points.map((pt) => (
-          <li key={pt} className="flex gap-3.5 text-[16px] text-paper/85">
-            <span className="mt-[0.8em] h-px w-3.5 flex-none bg-paper/40" />
+          <li key={pt} className="flex gap-3.5 text-[16px] text-paper/90">
+            <span className="mt-[0.8em] h-px w-3.5 flex-none bg-paper/50" />
             {pt}
           </li>
         ))}
       </ul>
       <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
         <Button href={mailto(p.cta.replace("Talk to us about", "Enquiry:"))}>{p.cta}</Button>
-        {p.note ? <span className="text-[13px] text-paper/45">{p.note}</span> : null}
+        {p.note ? <span className="max-w-[22em] text-[13px] text-paper/60">{p.note}</span> : null}
       </div>
     </div>
   );
@@ -115,7 +124,7 @@ function StepBar({ g, i }: { g: MotionValue<number>; i: number }) {
   return (
     <li>
       <a href={`#${p.key}`} className="group flex items-center gap-3">
-        <span className="relative block h-14 w-[3px] overflow-hidden rounded-full bg-paper/15">
+        <span className="relative block h-14 w-[3px] overflow-hidden rounded-full bg-paper/20">
           <motion.span className={`absolute inset-x-0 top-0 h-full origin-top ${BG[p.key]}`} style={{ scaleY: fill }} />
         </span>
         <motion.span className="w-20 text-[14px] font-semibold text-paper" style={{ opacity: active }}>
@@ -160,11 +169,11 @@ export default function Solutions() {
       <Grain />
       <div className="band relative pb-8 pt-28 lg:pb-0 lg:pt-36">
         <div className="wrap">
-          <RiseWords text="One partner across AI, security and markets." className="max-w-[15em] text-[clamp(2.2rem,4.6vw,4rem)] font-bold leading-[1.04]" />
+          <RiseWords text="One partner across AI, security and trading." className="max-w-[15em] text-[clamp(2.2rem,4.6vw,4rem)] font-bold leading-[1.04] tracking-[-0.03em]" />
           <Reveal delay={0.1}>
-            <p className="mt-6 max-w-[38em] text-lg text-paper/65">
-              We design technology that moves your business forward: intelligent AI systems, adaptive cybersecurity and strategic
-              digital-trading tools, delivered by one team that understands how they fit together.
+            <p className="mt-6 max-w-[38em] text-lg text-paper/75">
+              We design technology that moves your business forward: intelligent AI systems, adaptive cybersecurity and automated trading
+              tools for crypto, stocks and forex, delivered by one team that understands how they fit together.
             </p>
           </Reveal>
         </div>

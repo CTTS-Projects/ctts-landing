@@ -2,7 +2,7 @@
 
 /*
   CTTS palette, "Ice & navy": deep navy and ice white as the quiet base, one
-  restrained accent per discipline (sky for AI, steel for security, rose for
+  crisp accent per discipline (sky for AI, cobalt for security, coral for
   trading). The accents only ever mark which discipline you're looking at.
 */
 @theme {
@@ -13,12 +13,12 @@
   --color-paper-2: #e3ebf5;
   --color-stone: #56677f;
   --color-mist: #9aaac0;
-  --color-ai: #5ab4f0;
-  --color-ai-soft: #dcefff;
-  --color-sec: #8fa3bf;
-  --color-sec-soft: #e5ebf3;
-  --color-trade: #e5677a;
-  --color-trade-soft: #fbe2e6;
+  --color-ai: #38b8ff;
+  --color-ai-soft: #d9f0ff;
+  --color-sec: #5d8bff;
+  --color-sec-soft: #e1e9ff;
+  --color-trade: #ff4f6d;
+  --color-trade-soft: #ffe0e6;
 
   --font-display: var(--nf-display), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--nf-body), ui-sans-serif, system-ui, sans-serif;
@@ -41,6 +41,8 @@
     font-size: 17px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
   ::selection {
@@ -52,7 +54,7 @@
   h3 {
     font-family: var(--font-display);
     text-wrap: balance;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
   a,
   button {
@@ -76,8 +78,8 @@
   /* A fine engineering grid, drawn in the band's type colour. */
   .grid-lines {
     background-image:
-      linear-gradient(color-mix(in srgb, var(--color-paper) 5%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in srgb, var(--color-paper) 5%, transparent) 1px, transparent 1px);
+      linear-gradient(color-mix(in srgb, var(--color-paper) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-paper) 6%, transparent) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 }
@@ -102,9 +104,9 @@ html[data-theme="dark"] [data-nav="light"] {
 }
 html[data-theme="light"] {
   /* Deeper accents hold their contrast on the pale ground. */
-  --color-ai: #2f8fdb;
-  --color-sec: #6c829f;
-  --color-trade: #d9536a;
+  --color-ai: #0a84d6;
+  --color-sec: #2f5fe0;
+  --color-trade: #e0244a;
 }
 html[data-theme="light"] [data-nav="dark"] {
   --color-ink: #f2f6fb;
@@ -116,7 +118,7 @@ html[data-theme="light"] [data-nav="dark"] {
   --color-stone: #8a9ab0;
 }
 
-/* A still film-grain layer. Static on purpose: animated grain stalls phones. */
+/* A still film-grain layer, kept faint so edges stay crisp. Static on purpose: animated grain stalls phones. */
 .grain {
   position: absolute;
   inset: 0;
@@ -124,12 +126,61 @@ html[data-theme="light"] [data-nav="dark"] {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 220px 220px;
   mix-blend-mode: overlay;
-  opacity: 0.09;
+  opacity: 0.05;
 }
 html[data-theme="light"] .grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode: multiply;
-  opacity: 0.06;
+  opacity: 0.035;
+}
+
+/* Text links: an underline that draws in from the left and out to the right. */
+.link-u {
+  background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0% 1px;
+  transition:
+    background-size 0.6s var(--ease-out-expo),
+    color 0.4s var(--ease-out-expo);
+}
+.link-u:hover {
+  background-position: left bottom;
+  background-size: 100% 1px;
+}
+
+/* The capabilities ticker. Two copies of the row loop seamlessly. */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker {
+  animation: ticker 60s linear infinite;
+}
+.ticker-wrap:hover .ticker {
+  animation-play-state: paused;
+}
+
+/* Small things that drift: the hero's floating cards and the contact mark. */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+.bob {
+  animation: bob 7s ease-in-out infinite;
+}
+
+/* A short bright run that travels along a finished line. */
+@keyframes travel {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(800%);
+  }
 }
 
 /* Switching theme wipes the new one in from the toggle (see theme.ts). */
