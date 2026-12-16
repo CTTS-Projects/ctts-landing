@@ -2,8 +2,9 @@
 
 /*
   CTTS palette, "Ice & navy": deep navy and ice white as the quiet base, one
-  crisp accent per discipline (sky for AI, cobalt for security, coral for
-  trading). The accents only ever mark which discipline you're looking at.
+  crisp accent for each word of the line "Technology. Artificial Intelligence.
+  Financial Innovation.": cobalt for technology, sky for AI, coral for financial
+  innovation. The accents only ever mark which of the three you are looking at.
 */
 @theme {
   --color-ink: #0c1b33;
@@ -15,10 +16,10 @@
   --color-mist: #9aaac0;
   --color-ai: #38b8ff;
   --color-ai-soft: #d9f0ff;
-  --color-sec: #5d8bff;
-  --color-sec-soft: #e1e9ff;
-  --color-trade: #ff4f6d;
-  --color-trade-soft: #ffe0e6;
+  --color-tech: #5d8bff;
+  --color-tech-soft: #e1e9ff;
+  --color-fin: #ff4f6d;
+  --color-fin-soft: #ffe0e6;
 
   --font-display: var(--nf-display), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--nf-body), ui-sans-serif, system-ui, sans-serif;
@@ -105,8 +106,8 @@ html[data-theme="dark"] [data-nav="light"] {
 html[data-theme="light"] {
   /* Deeper accents hold their contrast on the pale ground. */
   --color-ai: #0a84d6;
-  --color-sec: #2f5fe0;
-  --color-trade: #e0244a;
+  --color-tech: #2f5fe0;
+  --color-fin: #e0244a;
 }
 html[data-theme="light"] [data-nav="dark"] {
   --color-ink: #f2f6fb;

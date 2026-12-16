@@ -2,7 +2,7 @@
 
 import { Mail, MapPin } from "lucide-react";
 import { useState } from "react";
-import { EMAIL, mailto, nav, pillars, socials } from "../content";
+import { EMAIL, mailto, nav, areas, socials } from "../content";
 import { Mark } from "./Mark";
 import Modal from "./Modal";
 import { ThemeChooser } from "./ThemeSwitch";
@@ -21,14 +21,14 @@ export default function Footer() {
               <span className="font-display text-[22px] font-bold tracking-[-0.02em]">CTTS</span>
             </a>
             <p className="mt-5 max-w-[24em] text-[15px] text-paper/60">
-              AI, cybersecurity and trading systems for businesses and traders worldwide.
+              Technology. Artificial Intelligence. Financial Innovation.
             </p>
           </div>
 
           <div>
-            <h4 className="text-[14px] font-semibold text-paper/50">Solutions</h4>
+            <h4 className="text-[14px] font-semibold text-paper/50">Expertise</h4>
             <ul className="mt-5 space-y-3">
-              {pillars.map((p) => (
+              {areas.map((p) => (
                 <li key={p.key}>
                   <a href="#solutions" className="link-u text-[15px] text-paper/80 hover:text-paper">
                     {p.name}

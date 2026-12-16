@@ -1,11 +1,11 @@
 import { capabilities } from "../content";
-import { PILLAR_ICON } from "./pillarIcons";
+import { AREA_ICON } from "./pillarIcons";
 
 /** A slow ticker of what we build. Pauses under the pointer; still for reduced motion. */
 export default function Ticker() {
   const row = (copy: number) =>
     capabilities.map((c) => {
-      const Icon = PILLAR_ICON[c.pillar];
+      const Icon = AREA_ICON[c.area];
       return (
         <li key={`${copy}-${c.label}`} className="flex flex-none items-center gap-3 pr-12" aria-hidden={copy > 0 || undefined}>
           <Icon size={18} strokeWidth={1.6} className="text-paper/45" />

@@ -91,7 +91,7 @@ export default function GlobeMark() {
       colours.current = {
         stamp: theme,
         ink: readToken(el, "--color-paper"),
-        acc: [readToken(el, "--color-ai"), readToken(el, "--color-sec"), readToken(el, "--color-trade")],
+        acc: [readToken(el, "--color-ai"), readToken(el, "--color-tech"), readToken(el, "--color-fin")],
       };
     }
     const { ink, acc } = colours.current;
