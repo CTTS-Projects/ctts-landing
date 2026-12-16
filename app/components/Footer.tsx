@@ -1,194 +1,142 @@
-"use client"
+"use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
-import { Facebook, Twitter, Instagram, Linkedin, Github, Mail, MapPin } from "lucide-react";
-import { motion } from "framer-motion";
+import { Mail, MapPin } from "lucide-react";
+import { useState } from "react";
+import { EMAIL, mailto, nav, pillars, socials } from "../content";
+import { Mark } from "./Mark";
 import Modal from "./Modal";
+import { ThemeChooser } from "./ThemeSwitch";
 
-const CONTACT_EMAIL = "official@ctts.io";
-
-const quickLinks = [
-  { label: "Services", href: "#services" },
-  { label: "About Us", href: "#about" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Contact", href: "#contact" },
-];
-
-const socials = [
-  { Icon: Twitter, label: "X", href: "https://x.com/cttshq" },
-  { Icon: Instagram, label: "Instagram", href: "https://www.instagram.com/cttshq/" },
-  { Icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/cttshq" },
-  { Icon: Github, label: "GitHub", href: "https://github.com/cttshq" },
-  { Icon: Facebook, label: "Facebook", href: "https://facebook.com/cttshq" },
-];
-
-const Footer = () => {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+export default function Footer() {
   const [legal, setLegal] = useState<null | "privacy" | "terms">(null);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email.trim() && email.includes("@")) {
-      setSubscribed(true);
-      setEmail("");
-    }
-  };
+  const year = new Date().getFullYear();
 
   return (
-    <footer id="contact" className="relative pt-24 pb-12 px-6 overflow-hidden">
-      <div className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm -z-10" />
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          {/* Brand Section */}
-          <div className="space-y-6">
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
-                <Image src="/logo.svg" alt="Logo" width={24} height={24} />
-              </div>
-              <span className="text-2xl font-black text-white tracking-tighter">CTTS</span>
-            </div>
-            <p className="text-slate-500 text-sm leading-relaxed">
-              Bridging the gap in Tech & Trading with AI, Cybersecurity, and Digital Insights. Empowering Global excellence on a global scale.
+    <footer data-nav="dark" className="band relative bg-ink pb-10 text-paper">
+      <div className="wrap">
+        <div className="grid gap-12 border-t border-paper/10 pt-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+          <div>
+            <a href="#top" className="inline-flex items-center gap-3" aria-label="CTTS home">
+              <Mark className="h-9 w-auto" />
+              <span className="font-display text-[22px] font-bold tracking-[-0.02em]">CTTS</span>
+            </a>
+            <p className="mt-5 max-w-[24em] text-[15px] text-paper/60">
+              AI, cybersecurity and digital-trading insight for businesses and investors worldwide.
             </p>
-            <div className="flex gap-4">
-              {socials.map(({ Icon, label, href }) => (
-                <motion.a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  whileHover={{ y: -3, color: '#38bdf8' }}
-                  className="w-10 h-10 rounded-full glass border-white/5 flex items-center justify-center text-slate-400 transition-colors"
-                >
-                  <Icon size={18} />
-                </motion.a>
-              ))}
-            </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-6">
-            <h4 className="text-white font-bold text-lg">Quick Links</h4>
-            <ul className="space-y-4">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href} className="text-slate-500 hover:text-primary transition-colors text-sm font-medium">
-                    {link.label}
+          <div>
+            <h4 className="text-[14px] font-semibold text-paper/50">Solutions</h4>
+            <ul className="mt-5 space-y-3">
+              {pillars.map((p) => (
+                <li key={p.key}>
+                  <a href="#solutions" className="text-[15px] text-paper/80 transition-colors hover:text-paper">
+                    {p.name}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div className="space-y-6">
-            <h4 className="text-white font-bold text-lg">Contact Us</h4>
-            <ul className="space-y-4">
-              <li className="flex gap-3 text-slate-500 text-sm">
-                <MapPin size={18} className="text-primary shrink-0" />
-                Victoria Island
-              </li>
+          <div>
+            <h4 className="text-[14px] font-semibold text-paper/50">Company</h4>
+            <ul className="mt-5 space-y-3">
+              {nav.slice(1).map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="text-[15px] text-paper/80 transition-colors hover:text-paper">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
               <li>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="flex gap-3 text-slate-500 text-sm hover:text-primary transition-colors">
-                  <Mail size={18} className="text-primary shrink-0" />
-                  {CONTACT_EMAIL}
+                <a href="#contact" className="text-[15px] text-paper/80 transition-colors hover:text-paper">
+                  Contact
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Newsletter */}
-          <div className="space-y-6">
-            <h4 className="text-white font-bold text-lg">Newsletter</h4>
-            <p className="text-slate-500 text-sm">Get the latest insights on AI and digital trading.</p>
-            {subscribed ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="glass border-primary/20 rounded-xl px-4 py-3 text-sm text-primary font-semibold"
-              >
-                Thanks for subscribing! We&apos;ll be in touch.
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="relative">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="email@address.com"
-                  className="w-full h-12 glass border-white/5 rounded-xl px-4 text-sm text-white focus:outline-none focus:border-primary/50 transition-colors"
-                />
-                <button
-                  type="submit"
-                  className="absolute right-1 top-1 bottom-1 px-4 bg-primary text-primary-foreground rounded-lg font-bold text-xs hover:opacity-90 transition-opacity"
-                >
-                  Join
-                </button>
-              </form>
-            )}
+          <div>
+            <h4 className="text-[14px] font-semibold text-paper/50">Contact</h4>
+            <ul className="mt-5 space-y-3 text-[15px] text-paper/80">
+              <li>
+                <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2.5 transition-colors hover:text-paper">
+                  <Mail size={16} className="text-paper/50" />
+                  {EMAIL}
+                </a>
+              </li>
+              <li className="inline-flex items-center gap-2.5">
+                <MapPin size={16} className="text-paper/50" />
+                Victoria Island
+              </li>
+            </ul>
+            <a
+              href={mailto("Subscribe to CTTS insights")}
+              className="mt-7 inline-flex h-11 items-center rounded-full border border-paper/20 px-5 text-[14px] font-semibold transition-colors hover:border-paper/50"
+            >
+              Get our insights by email
+            </a>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-slate-600 text-xs">
-            &copy; {new Date().getFullYear()} CTTS. All rights reserved.
-          </p>
-          <div className="flex gap-8">
-            <button onClick={() => setLegal("privacy")} className="text-slate-600 hover:text-slate-400 text-xs transition-colors">Privacy Policy</button>
-            <button onClick={() => setLegal("terms")} className="text-slate-600 hover:text-slate-400 text-xs transition-colors">Terms of Service</button>
+        <div className="mt-16 flex flex-col gap-6 border-t border-paper/10 pt-8 md:flex-row md:items-center md:justify-between">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {socials.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-[14px] font-medium text-paper/60 transition-colors hover:text-paper">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-paper/45">
+            <span>&copy; {year} CTTS. All rights reserved.</span>
+            <button type="button" onClick={() => setLegal("privacy")} className="transition-colors hover:text-paper">
+              Privacy policy
+            </button>
+            <button type="button" onClick={() => setLegal("terms")} className="transition-colors hover:text-paper">
+              Terms of service
+            </button>
+            <ThemeChooser />
           </div>
         </div>
       </div>
 
-      <Modal
-        open={legal === "privacy"}
-        onClose={() => setLegal(null)}
-        eyebrow="Legal"
-        title="Privacy Policy"
-      >
+      <Modal open={legal === "privacy"} onClose={() => setLegal(null)} title="Privacy policy">
         <p>
-          CTTS respects your privacy. We only collect the information you choose
-          to share with us — such as your name and email address when you
-          contact us or subscribe to updates.
+          CTTS respects your privacy. We only collect the information you choose to share with us, such as your name and email address when you
+          contact us or ask for our insights.
         </p>
         <p>
-          We use this information solely to respond to your enquiries and to send
-          you relevant insights. We never sell your data to third parties, and
-          you can request its removal at any time.
+          We use this information only to respond to your enquiries and to send you relevant insights. We never sell your data to third parties,
+          and you can ask us to remove it at any time.
         </p>
         <p>
           For any privacy request, email us at{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">{CONTACT_EMAIL}</a>.
+          <a href={`mailto:${EMAIL}`} className="font-semibold text-ink underline underline-offset-2">
+            {EMAIL}
+          </a>
+          .
         </p>
       </Modal>
 
-      <Modal
-        open={legal === "terms"}
-        onClose={() => setLegal(null)}
-        eyebrow="Legal"
-        title="Terms of Service"
-      >
+      <Modal open={legal === "terms"} onClose={() => setLegal(null)} title="Terms of service">
         <p>
-          By using the CTTS website and services, you agree to use them lawfully
-          and in good faith. All content, branding, and materials on this site
+          By using the CTTS website and services, you agree to use them lawfully and in good faith. All content, branding and materials on this site
           are the property of CTTS.
         </p>
         <p>
-          Our insights and tools are provided for informational purposes and do
-          not constitute financial advice. You remain responsible for your own
-          trading and investment decisions.
+          Our insights and tools are provided for information and don&apos;t constitute financial advice. You remain responsible for your own trading
+          and investment decisions.
         </p>
         <p>
           Questions about these terms? Reach us at{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">{CONTACT_EMAIL}</a>.
+          <a href={`mailto:${EMAIL}`} className="font-semibold text-ink underline underline-offset-2">
+            {EMAIL}
+          </a>
+          .
         </p>
       </Modal>
     </footer>
   );
-};
-
-export default Footer;
+}

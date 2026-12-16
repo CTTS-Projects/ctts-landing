@@ -1,230 +1,69 @@
-"use client"
+"use client";
 
-import Image from 'next/image'
-import React, { useState } from 'react'
-import { Montserrat } from 'next/font/google'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, ArrowRight, Sparkles, Shield, Cpu, ExternalLink } from 'lucide-react'
+import { motion, useReducedMotion } from "framer-motion";
+import { mailto, pillars } from "../content";
+import Grain from "./Grain";
+import { HeroMark } from "./Mark";
+import { PILLAR_ICON } from "./pillarIcons";
+import { Button, EASE, RiseWords } from "./ui";
 
-const montserrat = Montserrat({
-  weight: ['700', '800', '900'],
-  subsets: ['latin'],
-})
-
-const Hero = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-
-  const navLinks = [
-    { name: 'Services', href: '#services' },
-    { name: 'About', href: '#about' },
-    { name: 'Solutions', href: '#solutions' },
-    { name: 'Contact', href: '#contact' },
-  ]
-
-  const startEmail = 'mailto:official@ctts.io?subject=Getting%20Started%20with%20CTTS'
-
-  const scrollTo = (id: string) => {
-    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
+export default function Hero() {
+  const reduce = useReducedMotion();
+  const fade = (delay: number) => (reduce ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1, ease: EASE, delay } });
 
   return (
-    <div className="relative min-h-screen flex flex-col overflow-hidden">
-      {/* Decorative Orbs with Floating Motion */}
-      <motion.div
-        animate={{
-          y: [0, -40, 0],
-          x: [0, 20, 0],
-          scale: [1, 1.1, 1]
-        }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-20 right-[-10%] w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px]"
-      />
-      <motion.div
-        animate={{
-          y: [0, 30, 0],
-          x: [0, -20, 0],
-          rotate: [0, 10, 0]
-        }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        className="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-indigo-500/10 rounded-full blur-[100px]"
-      />
+    <section id="top" data-nav="dark" className="band relative overflow-hidden bg-ink pb-20 pt-32 text-paper lg:min-h-[100svh] lg:pb-16 lg:pt-36">
+      <div className="grid-lines absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_45%,black,transparent_70%)]" aria-hidden />
+      <Grain />
 
-      <nav className="w-full flex items-center justify-between px-6 md:px-12 py-6 relative z-50">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="flex items-center gap-2"
-        >
-          <div className="w-10 h-10 md:w-12 md:h-12 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
-            <Image
-              src="/logo.svg"
-              alt="Logo"
-              width={32}
-              height={32}
-            />
-          </div>
-          <span className="text-xl md:text-2xl font-black tracking-tighter text-white">CTTS</span>
-        </motion.div>
-
-        {/* Desktop Navigation */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="hidden md:flex items-center gap-8 glass px-8 py-3 rounded-full"
-        >
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-sm font-medium text-slate-300 hover:text-white transition-colors"
-            >
-              {link.name}
-            </a>
-          ))}
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="hidden md:block"
-        >
-          <a
-            href={startEmail}
-            className="inline-block bg-primary text-primary-foreground px-6 py-2.5 rounded-full font-bold text-sm hover:scale-105 transition-transform active:scale-95 shadow-lg shadow-primary/20"
-          >
-            Get Started
-          </a>
-        </motion.div>
-
-        {/* Mobile Menu Toggle */}
-        <button
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="md:hidden text-white p-2 glass rounded-lg"
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </nav>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-24 left-6 right-6 glass p-6 rounded-2xl z-40 md:hidden flex flex-col gap-4"
-          >
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-lg font-semibold text-slate-300 py-2 border-b border-white/5"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {link.name}
-              </a>
-            ))}
-            <a
-              href={startEmail}
-              onClick={() => setIsMenuOpen(false)}
-              className="bg-primary text-primary-foreground w-full py-4 rounded-xl font-bold mt-2 text-center"
-            >
-              Get Started
-            </a>
+      <div className="wrap relative grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
+        <div>
+          <RiseWords
+            as="h1"
+            onLoad
+            delay={0.15}
+            text="Bridging tech and trading with intelligence you can act on."
+            className="max-w-[13em] text-[clamp(2.6rem,6.2vw,5.4rem)] font-bold leading-[1.02] tracking-[-0.03em]"
+          />
+          <motion.p {...fade(0.7)} className="mt-7 max-w-[34em] text-[clamp(1.05rem,1.4vw,1.2rem)] leading-relaxed text-paper/70">
+            CTTS builds AI automation, cybersecurity and digital-currency insight for SMEs, fintechs and investors, so you can move faster
+            without taking on more risk.
+          </motion.p>
+          <motion.div {...fade(0.85)} className="mt-10 flex flex-wrap gap-3">
+            <Button href={mailto("Consultation request")}>Book a consultation</Button>
+            <Button href="#solutions" variant="line">
+              Explore solutions
+            </Button>
           </motion.div>
-        )}
-      </AnimatePresence>
 
-      <div className="flex-1 flex flex-col items-center justify-center px-6 relative z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{
-            opacity: 1,
-            y: [0, -5, 0],
-          }}
-          transition={{
-            y: { duration: 3, repeat: Infinity, ease: "easeInOut" }
-          }}
-          className="mb-8 inline-flex items-center gap-2 px-5 py-2 rounded-full glass border-primary/20 text-primary text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]"
-        >
-          <Sparkles size={14} className="animate-pulse" />
-          The Future of Digital Enterprise
-        </motion.div>
+          <motion.ul {...fade(1.05)} className="mt-14 flex flex-wrap gap-x-7 gap-y-3 border-t border-paper/10 pt-6">
+            {pillars.map((p) => {
+              const Icon = PILLAR_ICON[p.key];
+              return (
+              <li key={p.key}>
+                <a
+                  href={`#${p.key}`}
+                  onClick={(e) => {
+                    // Phones show the stacked layout, whose anchors end in -m.
+                    if (window.innerWidth >= 1024) return;
+                    e.preventDefault();
+                    document.getElementById(`${p.key}-m`)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+                  }}
+                  className="group inline-flex items-center gap-2.5 text-[14px] font-medium text-paper/65 transition-colors hover:text-paper"
+                >
+                  <Icon size={16} strokeWidth={1.7} className="text-paper/40 transition-colors group-hover:text-paper" />
+                  {p.name}
+                </a>
+              </li>
+              );
+            })}
+          </motion.ul>
+        </div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-          className={`text-4xl md:text-7xl lg:text-9xl font-black leading-[1.05] tracking-tight max-w-6xl mb-10 ${montserrat.className}`}
-        >
-          Bridging Tech & <br className="hidden lg:block" />
-          <motion.span
-            animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
-            className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-500 to-cyan-400 bg-[length:200%_auto]"
-          >
-            Trading
-          </motion.span> with Intelligent Insights
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="text-slate-400 text-lg md:text-2xl max-w-3xl mb-14 leading-relaxed font-medium"
-        >
-          Empowering Global businesses and industries through creative AI solutions, robust cybersecurity, and strategic digital currency insights.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-          className="flex flex-col sm:flex-row gap-5 w-full sm:w-auto"
-        >
-          <motion.a
-            href={startEmail}
-            whileHover={{ scale: 1.02, y: -2 }}
-            whileTap={{ scale: 0.98 }}
-            className="bg-primary text-primary-foreground h-20 px-12 rounded-2xl font-black text-xl flex items-center justify-center gap-3 shadow-2xl shadow-primary/30"
-          >
-            Get Started <ArrowRight size={24} />
-          </motion.a>
-          <motion.button
-            onClick={() => scrollTo('#services')}
-            whileHover={{ backgroundColor: "rgba(255,255,255,0.08)", y: -2 }}
-            whileTap={{ scale: 0.98 }}
-            className="glass h-20 px-12 rounded-2xl font-bold text-xl flex items-center justify-center gap-3 transition-colors"
-          >
-            Explore Solutions <ExternalLink size={24} className="text-slate-500" />
-          </motion.button>
-        </motion.div>
-
-        {/* Feature Pill Indicators with stagger */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="mt-24 flex flex-wrap justify-center gap-10"
-        >
-          {[
-            { icon: Cpu, text: "AI-Powered", color: "text-blue-500" },
-            { icon: Shield, text: "Enterprise Security", color: "text-indigo-500" },
-            { icon: Sparkles, text: "Digital Trading", color: "text-cyan-500" }
-          ].map((feature, i) => (
-            <motion.div
-              key={i}
-              animate={{ y: [0, -5, 0] }}
-              transition={{ duration: 4, repeat: Infinity, delay: i * 0.5, ease: "easeInOut" }}
-              className="flex items-center gap-3 text-slate-400 text-sm md:text-base font-bold tracking-wide"
-            >
-              <feature.icon size={20} className={feature.color} /> {feature.text}
-            </motion.div>
-          ))}
-        </motion.div>
+        <div className="mx-auto w-full max-w-[560px] lg:max-w-none">
+          <HeroMark />
+        </div>
       </div>
-    </div>
-  )
+    </section>
+  );
 }
-
-export default Hero
